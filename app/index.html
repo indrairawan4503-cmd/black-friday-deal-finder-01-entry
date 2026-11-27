@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Radar — Black Friday 2026 deal finder</title>
+<meta name="description" content="36 real Black Friday deals, each checked at the store on 27 Nov 2026, with honest verdicts, working search and filters.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314181f'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23fbbf24' font-family='sans-serif' font-weight='bold'%3E%25%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">BLACK FRIDAY · 27 NOV 2026 · PRICES CHECKED TODAY</p>
+    <h1>Deal Radar</h1>
+    <p class="lede">36 real Black Friday deals, checked at the store today — not scraped, not guessed.
+      Every card shows the sale price, the usual price, the discount that the two prices actually give,
+      and the evidence behind its verdict. Click any card for the full check.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" id="stats" aria-label="Deal summary"></section>
+
+  <section class="controls" aria-label="Search and filter deals">
+    <label class="search-box">
+      <span class="label">Search deals</span>
+      <input id="search" type="search" placeholder="Try “AirPods”, “TV”, “Dyson”… " autocomplete="off">
+    </label>
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    <div class="control-row">
+      <label>Store
+        <select id="store" aria-label="Filter by store"></select>
+      </label>
+      <label>Sort by
+        <select id="sort" aria-label="Sort deals">
+          <option value="verdict">Best verdict</option>
+          <option value="discount">Biggest discount</option>
+          <option value="price">Lowest price</option>
+          <option value="savings">Biggest saving ($)</option>
+        </select>
+      </label>
+      <label class="slider-label">Minimum discount
+        <input id="min-discount" type="range" min="0" max="60" step="5" value="0" aria-label="Minimum discount percent">
+        <span id="min-discount-label">any discount</span>
+      </label>
+    </div>
+  </section>
+
+  <p id="result-count" class="result-count" aria-live="polite"></p>
+  <section class="grid" id="grid" aria-label="Deals"></section>
+
+  <footer class="notes">
+    <h2>How these deals were checked</h2>
+    <p>Each price was read on 27 Nov 2026, after the sale opened, at the named store or in a deals
+      roundup that names the store. The discount on every card is computed from its two prices.
+      Verdicts: <strong>NEW LOW</strong> means the lowest price the trackers have seen;
+      <strong>STRONG DEAL</strong> means a genuine cut worth acting on;
+      <strong>ROUTINE SALE</strong> means a real discount that is nothing special.
+      Prices move all day on Black Friday — confirm the price at checkout before you buy.</p>
+  </footer>
+</main>
+
+<dialog id="detail" class="detail" aria-label="Deal details"></dialog>
+<script type="module" src="./render.js"></script>
+</body>
+</html>
